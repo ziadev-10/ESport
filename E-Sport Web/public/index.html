@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistem Manajemen Turnamen E-Sport</title>
+  <style>
+    body { font-family: Arial; background: #eef1f4; padding: 20px; }
+    h1 { text-align: center; }
+    .box { background: #fff; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+    input, button, select { padding: 6px; margin: 4px 0; width: 100%; }
+    button { cursor: pointer; }
+    pre { background: #111; color: #0f0; padding: 10px; border-radius: 6px; max-height: 200px; overflow: auto; }
+    .hidden { display: none; }
+    .nav button { width: auto; margin-right: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>Sistem Manajemen Turnamen E-Sport</h1>
+
+<div class="nav box">
+  <button type="button" onclick="showPage('pageTurnamen')">Turnamen</button>
+  <button type="button" onclick="showPage('pageTim')">Tim</button>
+  <button type="button" onclick="showPage('pageRelasi')">Relasi</button>
+  <button type="button" onclick="showPage('pageHitung')">Hitung</button>
+</div>
+
+<!-- ================= TURNAMEN ================= -->
+<div id="pageTurnamen" class="page box">
+  <h3>Turnamen</h3>
+  <input id="tnama" placeholder="Nama Turnamen">
+  <input id="tgame" placeholder="Game">
+  <input id="ttahun" type="number" placeholder="Tahun">
+  <input id="tlokasi" placeholder="Lokasi">
+  <button type="button" onclick="tambahTurnamen()">Tambah Turnamen</button>
+  <button type="button" onclick="showTurnamen()">Tampilkan Semua Turnamen</button>
+  <input id="inputHapusTurnamen" placeholder="Nama Turnamen">
+  <button type="button" onclick="hapusTurnamen()">Hapus Turnamen</button>
+  <pre id="outputTurnamen">---</pre>
+</div>
+
+<!-- ================= TIM ================= -->
+<div id="pageTim" class="page box hidden">
+  <h3>Tim</h3>
+  <input id="cnama" placeholder="Nama Tim">
+  <input id="cregion" placeholder="Region">
+  <input id="ctahun" type="number" placeholder="Tahun Berdiri">
+  <button type="button" onclick="tambahTim()">Tambah Tim</button>
+  <button type="button" onclick="showTim()">Tampilkan Semua Tim</button>
+  <input id="inputHapusTim" placeholder="Nama Tim">
+  <button type="button" onclick="hapusTim()">Hapus Tim</button>
+  <pre id="outputTim">---</pre>
+</div>
+
+<!-- ================= RELASI ================= -->
+<div id="pageRelasi" class="page box hidden">
+  <h3>Relasi (Tim → Turnamen)</h3>
+  <input id="rturnamen" placeholder="Nama Turnamen">
+  <input id="rtim" placeholder="Nama Tim">
+  <button type="button" onclick="tambahRelasi()">Tambah Relasi</button>
+  <pre id="outputRelasi">---</pre>
+</div>
+
+<!-- ================= HITUNG ================= -->
+<div id="pageHitung" class="page box hidden">
+  <h3>Hitung</h3>
+  <input id="inputCountTurnamen" placeholder="Nama Turnamen">
+  <button type="button" onclick="countTim()">Hitung Tim di Turnamen</button>
+
+  <input id="inputCountTim" placeholder="Nama Tim">
+  <button type="button" onclick="countTurnamen()">Hitung Turnamen yang Diikuti Tim</button>
+
+  <pre id="outputHitung">---</pre>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
